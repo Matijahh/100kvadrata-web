@@ -3,6 +3,10 @@ import type { Locale } from "@/i18n/routing";
 
 const OFFICE = "office@100-kvadrata.rs";
 
+// When the current privacy policy and terms take effect. Users must be told
+// about a change (in-app broadcast + email) at least 14 days before this date.
+const EFFECTIVE = { sr: "1. januara 2027.", en: "1 January 2027" };
+
 export type LegalDoc = {
   title: string;
   description: string;
@@ -18,6 +22,8 @@ const privacySr: LegalDoc = {
   h1: "Politika privatnosti",
   body: (
     <>
+      <p className="legal__meta">Važi od {EFFECTIVE.sr}</p>
+
       <p>
         Ova politika objašnjava koje podatke aplikacija 100m² prikuplja, zašto
         ih prikuplja i šta ti možeš da uradiš s njima. Pisana je da bude
@@ -72,11 +78,49 @@ const privacySr: LegalDoc = {
         <li>Da bismo te povezali sa kupcima, prodavcima i podstanarima.</li>
         <li>Da bismo održali bezbednost platforme i postupili po prijavama.</li>
         <li>Da bismo odgovorili kada nam se obratiš za podršku.</li>
+        <li>
+          Da bismo promovisali 100m² na društvenim mrežama - prikazujemo
+          fotografije i podatke iz oglasa, bez podataka koji te identifikuju.
+        </li>
+        <li>
+          Da bismo objavljivali zbirne statistike, na primer broj oglasa ili
+          prosečnu cenu kvadrata u nekom gradu. Iz njih se ne može utvrditi ko
+          si.
+        </li>
       </ul>
 
       <p>
         Tvoje podatke <strong>ne prodajemo</strong> i ne koristimo ih za reklame
         trećih lica.
+      </p>
+
+      <h2>Promocija na društvenim mrežama</h2>
+
+      <p>
+        Oglase sa 100m² možemo prikazivati na našim nalozima na društvenim
+        mrežama i u drugim materijalima kojima promovišemo aplikaciju. Za to
+        koristimo fotografije i video snimke nekretnine, cenu, kvadraturu, grad
+        i deo grada i opis iz oglasa.
+      </p>
+
+      <p>
+        U takvim objavama ne prikazujemo tvoje ime, korisničko ime ni profilnu
+        fotografiju, osim ako se sa tim izričito složiš. Broj telefona, imejl
+        adresu, tačnu adresu nekretnine i tvoje poruke ne prikazujemo nikada.
+        Lica ljudi i registarske tablice koje se vide na fotografijama
+        zamutićemo.
+      </p>
+
+      <p>
+        Ovo radimo na osnovu legitimnog interesa da promovišemo platformu. Ako ne
+        želiš da tvoji oglasi budu prikazani, piši nam na{" "}
+        <a href={`mailto:${OFFICE}`}>{OFFICE}</a>. Posle toga ih više nećemo
+        koristiti i uklonićemo objave u kojima su prikazani.
+      </p>
+
+      <p>
+        Kada sadržaj objavimo na društvenoj mreži, tu objavu obrađuje i ta mreža,
+        prema svojim pravilima privatnosti.
       </p>
 
       <h2>Ko još ima pristup</h2>
@@ -89,12 +133,20 @@ const privacySr: LegalDoc = {
 
       <p>
         Podaci koje sam objaviš (oglas, profil, korisničko ime) vidljivi su
-        ostalim korisnicima aplikacije. Sve ostalo nije.
+        ostalim korisnicima aplikacije, a fotografije i podaci iz oglasa mogu se
+        pojaviti i na našim nalozima na društvenim mrežama, kako je opisano
+        iznad. Sve ostalo nije javno.
       </p>
 
       <h2>Koliko dugo ih čuvamo</h2>
 
       <p>Podatke naloga čuvamo dok ti nalog postoji.</p>
+
+      <p>
+        Objave na našim društvenim mrežama u kojima je prikazan tvoj oglas mogu
+        ostati i posle brisanja oglasa ili naloga, osim ako zatražiš da ih
+        uklonimo.
+      </p>
 
       <h2>Brisanje naloga</h2>
 
@@ -107,7 +159,8 @@ const privacySr: LegalDoc = {
 
       <p>
         Imaš pravo da tražiš pristup svojim podacima, njihovu ispravku ili
-        brisanje, kao i da uložiš prigovor na obradu. Zahtev pošalji na{" "}
+        brisanje, kao i da uložiš prigovor na obradu - uključujući prikazivanje
+        tvojih oglasa na našim društvenim mrežama. Zahtev pošalji na{" "}
         <a href={`mailto:${OFFICE}`}>{OFFICE}</a>.
       </p>
 
@@ -127,8 +180,10 @@ const privacySr: LegalDoc = {
       <h2>Izmene</h2>
 
       <p>
-        Ako izmenimo ovu politiku, objavićemo novu verziju na ovoj stranici i
-        ažurirati datum na vrhu.
+        Ako izmenimo ovu politiku tako da se menja način na koji koristimo tvoje
+        podatke, obavestićemo te imejlom ili obaveštenjem u aplikaciji najmanje
+        14 dana pre nego što izmene počnu da važe. Svaku novu verziju
+        objavljujemo na ovoj stranici, sa datumom od kada važi.
       </p>
     </>
   ),
@@ -140,6 +195,8 @@ const privacyEn: LegalDoc = {
   h1: "Privacy Policy",
   body: (
     <>
+      <p className="legal__meta">Effective from {EFFECTIVE.en}</p>
+
       <p>
         This policy explains what data the 100m² app collects, why it collects
         it, and what you can do about it. If anything here is unclear, write to{" "}
@@ -192,11 +249,48 @@ const privacyEn: LegalDoc = {
         <li>To connect you with buyers, sellers and renters.</li>
         <li>To keep the platform safe and act on reports.</li>
         <li>To reply when you contact support.</li>
+        <li>
+          To promote 100m² on social media - we show photos and details from
+          listings, without anything that identifies you.
+        </li>
+        <li>
+          To publish overall statistics, such as the number of listings or the
+          average price per square metre in a city. They cannot be traced back
+          to you.
+        </li>
       </ul>
 
       <p>
         We <strong>do not sell</strong> your data and we do not use it for
         third-party advertising.
+      </p>
+
+      <h2>Promotion on social media</h2>
+
+      <p>
+        We may feature listings from 100m² on our social media accounts and in
+        other material that promotes the app. For this we use the property&apos;s
+        photos and videos, price, floor area, city and neighbourhood, and the
+        listing description.
+      </p>
+
+      <p>
+        These posts do not show your name, username or profile photo unless you
+        explicitly agree. They never show your phone number, email address, the
+        property&apos;s exact address or your messages. We blur people&apos;s
+        faces and licence plates visible in photos.
+      </p>
+
+      <p>
+        We do this on the basis of our legitimate interest in promoting the
+        platform. If you do not want your listings featured, email{" "}
+        <a href={`mailto:${OFFICE}`}>{OFFICE}</a>. We will stop using them and
+        remove the posts that show them.
+      </p>
+
+      <p>
+        Once we publish a post on a social network, that network also processes
+        it under its own privacy policy.
       </p>
 
       <h2>Who else has access</h2>
@@ -209,12 +303,20 @@ const privacyEn: LegalDoc = {
 
       <p>
         Anything you publish yourself — your listing, profile and username - is
-        visible to other users of the app. Nothing else is.
+        visible to other users of the app, and photos and details from your
+        listings may also appear on our social media accounts as described
+        above. Nothing else is public.
       </p>
 
       <h2>How long we keep it</h2>
 
       <p>Account data is kept for as long as your account exists.</p>
+
+      <p>
+        Posts on our social media accounts that feature your listing may stay up
+        after you delete the listing or your account, unless you ask us to
+        remove them.
+      </p>
 
       <h2>Deleting your account</h2>
 
@@ -227,7 +329,8 @@ const privacyEn: LegalDoc = {
 
       <p>
         You have the right to request access to your data, to have it corrected
-        or deleted, and to object to processing. Send requests to{" "}
+        or deleted, and to object to processing - including having your
+        listings featured on our social media. Send requests to{" "}
         <a href={`mailto:${OFFICE}`}>{OFFICE}</a>.
       </p>
 
@@ -247,8 +350,10 @@ const privacyEn: LegalDoc = {
       <h2>Changes</h2>
 
       <p>
-        If we change this policy, we will publish the new version on this page
-        and update the date at the top.
+        If we change this policy in a way that affects how we use your data, we
+        will tell you by email or in-app notification at least 14 days before
+        the change takes effect. Every new version is published on this page
+        with the date it takes effect.
       </p>
     </>
   ),
@@ -262,6 +367,8 @@ const termsSr: LegalDoc = {
   h1: "Uslovi korišćenja",
   body: (
     <>
+      <p className="legal__meta">Važe od {EFFECTIVE.sr}</p>
+
       <p>
         Korišćenjem aplikacije 100m² prihvataš ova pravila. Ako se s njima ne
         slažeš, nemoj koristiti aplikaciju.
@@ -290,7 +397,24 @@ const termsSr: LegalDoc = {
       <p>
         Ti si odgovoran za sve što objaviš - fotografije, video snimke, opise i
         poruke. Objavljivanjem potvrđuješ da imaš pravo na taj sadržaj i daješ
-        nam dozvolu da ga prikazujemo unutar aplikacije.
+        nam besplatnu, neisključivu dozvolu da ga prikazujemo u aplikaciji i na
+        sajtu 100m².
+      </p>
+
+      <p>
+        Za oglase ta dozvola obuhvata i korišćenje fotografija, video snimaka i
+        podataka iz oglasa za promociju 100m² na našim nalozima na društvenim
+        mrežama i u drugim promotivnim materijalima. Pritom ih možemo iseći,
+        skratiti ili prilagoditi formatu objave. Poruke nikada ne koristimo za
+        promociju, a tvoje lične podatke u promotivnim objavama ne prikazujemo
+        bez tvog izričitog pristanka.
+      </p>
+
+      <p>
+        Ako ne želiš da tvoji oglasi budu prikazani, piši nam na{" "}
+        <a href={`mailto:${OFFICE}`}>{OFFICE}</a>: prestaćemo da ih koristimo i
+        uklonićemo objave u kojima su prikazani. Više o tome piše u{" "}
+        <a href="/privacy-policy">Politici privatnosti</a>.
       </p>
 
       <p>
@@ -344,8 +468,12 @@ const termsSr: LegalDoc = {
       <h2>Izmene usluge i uslova</h2>
 
       <p>
-        Možemo menjati funkcionalnosti aplikacije i ove uslove. Nova verzija se
-        objavljuje na ovoj stranici sa izmenjenim datumom.
+        Možemo menjati funkcionalnosti aplikacije i ove uslove. O važnijim
+        izmenama uslova obavestićemo te imejlom ili obaveštenjem u aplikaciji
+        najmanje 14 dana pre nego što počnu da važe. Nova verzija se objavljuje
+        na ovoj stranici, sa datumom od kada važi. Ako nastaviš da koristiš
+        aplikaciju posle tog datuma, prihvataš nove uslove; ako se s njima ne
+        slažeš, možeš obrisati nalog.
       </p>
 
       <h2>Merodavno pravo</h2>
@@ -367,6 +495,8 @@ const termsEn: LegalDoc = {
   h1: "Terms of Service",
   body: (
     <>
+      <p className="legal__meta">Effective from {EFFECTIVE.en}</p>
+
       <p>
         By using the 100m² app you accept these terms. If you do not agree with
         them, please do not use the app.
@@ -395,7 +525,23 @@ const termsEn: LegalDoc = {
       <p>
         You are responsible for everything you post - photos, videos,
         descriptions and messages. By posting, you confirm you have the right to
-        that content and give us permission to display it inside the app.
+        that content and give us a free, non-exclusive permission to display it
+        in the app and on the 100m² website.
+      </p>
+
+      <p>
+        For listings, that permission also covers using the listing&apos;s
+        photos, videos and details to promote 100m² on our social media accounts
+        and in other promotional material. We may crop, shorten or adapt them to
+        fit the post. We never use messages for promotion, and we do not show
+        your personal data in promotional posts without your explicit consent.
+      </p>
+
+      <p>
+        If you do not want your listings featured, email{" "}
+        <a href={`mailto:${OFFICE}`}>{OFFICE}</a>: we will stop using them and
+        remove the posts that show them. Our{" "}
+        <a href="/en/privacy-policy">Privacy Policy</a> has the details.
       </p>
 
       <p>
@@ -448,8 +594,12 @@ const termsEn: LegalDoc = {
       <h2>Changes to the service and these terms</h2>
 
       <p>
-        We may change the app&apos;s features and these terms. New versions are
-        published on this page with an updated date.
+        We may change the app&apos;s features and these terms. We will tell you
+        about important changes to the terms by email or in-app notification at
+        least 14 days before they take effect. New versions are published on
+        this page with the date they take effect. If you keep using the app
+        after that date, you accept the new terms; if you do not agree, you can
+        delete your account.
       </p>
 
       <h2>Governing law</h2>
@@ -544,6 +694,11 @@ const deleteAccountSr: LegalDoc = {
         Podatke možemo zadržati i duže ako to od nas zahteva zakon.
       </p>
       <p>
+        Objave na našim društvenim mrežama u kojima je prikazan neki tvoj oglas,
+        bez tvojih ličnih podataka, ostaju i posle brisanja naloga. Ako želiš da
+        ih uklonimo, piši nam na <a href={`mailto:${OFFICE}`}>{OFFICE}</a>.
+      </p>
+      <p>
         Više o obradi podataka piše u <a href="/privacy-policy">Politici privatnosti</a>.
       </p>
     </>
@@ -622,6 +777,11 @@ const deleteAccountEn: LegalDoc = {
         Reports other users filed about your account are kept for platform
         safety, without data that identifies you. We may also retain data longer
         where the law requires it.
+      </p>
+      <p>
+        Posts on our social media accounts that featured one of your listings,
+        without your personal data, stay up after the account is deleted. To
+        have them removed, email <a href={`mailto:${OFFICE}`}>{OFFICE}</a>.
       </p>
       <p>
         Our <a href="/en/privacy-policy">Privacy Policy</a> explains how we
