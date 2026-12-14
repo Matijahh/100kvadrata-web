@@ -49,7 +49,7 @@ export const en = {
     registerLoading: "Creating account...",
     alreadyHaveAccount: "Already have an account? ",
     loginHere: "Log in.",
-    legalConsentPrefix: "By creating an account you agree to our ",
+    legalConsentPrefix: "By continuing you agree to our ",
     legalConsentTerms: "Terms of Service",
     legalConsentAnd: " and ",
     legalConsentPrivacy: "Privacy Policy",

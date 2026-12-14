@@ -50,7 +50,7 @@ export const sr = {
     registerLoading: "Kreiranje naloga...",
     alreadyHaveAccount: "Već imaš nalog? ",
     loginHere: "Uloguj se.",
-    legalConsentPrefix: "Kreiranjem naloga prihvataš naše ",
+    legalConsentPrefix: "Nastavkom prihvataš ",
     legalConsentTerms: "Uslove korišćenja",
     legalConsentAnd: " i ",
     legalConsentPrivacy: "Politiku privatnosti",

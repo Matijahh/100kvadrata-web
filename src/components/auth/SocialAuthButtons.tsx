@@ -2,6 +2,7 @@
 
 import GoogleLogo from "@assets/icons/google-logo.svg";
 import { useToast } from "@/components/providers/ToastProvider";
+import { Link } from "@/i18n/navigation";
 import { useAuthStore } from "@/stores/useAuthStore";
 import type { OAuthProvider } from "@/services/socialAuth";
 import type { AppLanguage } from "@/types/types";
@@ -25,6 +26,13 @@ type SocialAuthButtonsProps = {
    * grey button cannot say what is missing, and the guard can.
    */
   onBeforeAuth?: () => boolean;
+  /**
+   * Shows "By continuing you agree to the Terms and the Privacy Policy" under
+   * the buttons. For the login page: a new Google or Apple user gets an
+   * account there too, so they must see the terms first. The sign-up page has
+   * its own checkbox instead.
+   */
+  showConsentNotice?: boolean;
 };
 
 function AppleLogo() {
@@ -35,7 +43,12 @@ function AppleLogo() {
   );
 }
 
-export function SocialAuthButtons({ disabled = false, next, onBeforeAuth }: SocialAuthButtonsProps) {
+export function SocialAuthButtons({
+  disabled = false,
+  next,
+  onBeforeAuth,
+  showConsentNotice = false,
+}: SocialAuthButtonsProps) {
   const { t } = useTranslation();
   const { showToast } = useToast();
   const locale = useLocale() as AppLanguage;
@@ -89,6 +102,20 @@ export function SocialAuthButtons({ disabled = false, next, onBeforeAuth }: Soci
         <AppleLogo />
         {t("auth.appleButton")}
       </button>
+
+      {showConsentNotice ? (
+        <p className="mt-3 text-center text-[13px] leading-[19px] text-text-muted">
+          {t("auth.legalConsentPrefix")}
+          <Link href="/terms-of-service" target="_blank" className="font-semibold text-primary underline">
+            {t("auth.legalConsentTerms")}
+          </Link>
+          {t("auth.legalConsentAnd")}
+          <Link href="/privacy-policy" target="_blank" className="font-semibold text-primary underline">
+            {t("auth.legalConsentPrivacy")}
+          </Link>
+          {t("auth.legalConsentSuffix")}
+        </p>
+      ) : null}
     </div>
   );
 }

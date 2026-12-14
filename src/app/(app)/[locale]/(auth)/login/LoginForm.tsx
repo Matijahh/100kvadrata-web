@@ -114,7 +114,9 @@ export function LoginForm() {
         </Link>
       </div>
 
-      <SocialAuthButtons disabled={isLoading} next={next} />
+      {/* A new Google or Apple user gets an account here as well, so the terms
+          are stated before they leave for the provider. */}
+      <SocialAuthButtons disabled={isLoading} next={next} showConsentNotice />
 
       <p className="mt-4 text-center text-sm text-primary">
         {t("auth.noProfile")}
