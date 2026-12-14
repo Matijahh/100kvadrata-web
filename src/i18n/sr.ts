@@ -342,6 +342,10 @@ export const sr = {
     userPreferencesTab: "Šta traži",
     userProfileEmpty:
       "Ovaj korisnik još nema oglase i nije upisao šta traži.",
+    // An account that was deleted, in place of its username.
+    deletedUser: "Obrisan korisnik",
+    userNotFoundTitle: "Ovaj korisnik ne postoji",
+    userNotFoundMessage: "Nalog je obrisan ili link nije ispravan.",
     savedListingsEmpty: "Sačuvani oglasi će se prikazivati ovde.",
     savedListingsEmptyCta: "Pregledaj oglase",
     savedSearchesEmpty: "Sačuvane pretrage će se prikazivati ovde.",
@@ -737,6 +741,8 @@ export const sr = {
     send: "Pošalji",
     viewListing: "Pogledaj oglas",
     emptyState: "Nema poruka. Pozdravi se!",
+    // Replaces the message box when the other account was deleted.
+    otherUserDeleted: "Ovaj nalog je obrisan, pa ovde više ne možeš da odgovoriš.",
     sending: "Šalje se…",
     notSent: "Nije poslato. Dodirni da pokušaš ponovo.",
     notSentTitle: "Poruka nije poslata",

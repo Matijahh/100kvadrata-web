@@ -26,6 +26,7 @@ type ProfileRow = {
   preferred_theme: AppThemePreference | null;
   is_exclusive: boolean | null;
   is_admin?: boolean | null;
+  deleted_at?: string | null;
 };
 
 export type UpdateProfileInput = {
@@ -77,6 +78,7 @@ export const mapProfileRowToUser = (
   isExclusive: profile.is_exclusive ?? false,
   // Same as isExclusive: read-only, granted in the SQL editor.
   isAdmin: profile.is_admin ?? false,
+  isDeleted: profile.deleted_at != null,
 });
 
 export const fetchProfile = async (userId: string) => {

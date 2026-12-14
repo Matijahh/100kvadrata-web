@@ -89,6 +89,9 @@ export function ChatView({ conversationId }: { conversationId: string }) {
   });
   const conversation = conversationQuery.data;
   const otherUser = conversation?.otherUser ?? null;
+  // The other account was deleted: its profile is an empty placeholder, the
+  // database refuses new messages to it, so there is nothing to reply to.
+  const isOtherUserDeleted = !!otherUser?.isDeleted;
 
   // New messages arrive through Supabase Realtime (inserts on `messages` for
   // this conversation; RLS limits them to its two participants). Until the
@@ -211,7 +214,16 @@ export function ChatView({ conversationId }: { conversationId: string }) {
       void queryClient.invalidateQueries({ queryKey: queryKeys.conversations(myId) });
     } catch (error) {
       console.error("[chat] send failed:", error);
-      showToast({ type: "error", message: t("chat.sendMessageFailed") });
+      // The other person deleted their account while this chat was open.
+      // Reloading the conversation swaps the composer for the note.
+      const isRecipientDeleted = (error as { message?: string } | null)?.message === "RECIPIENT_ACCOUNT_DELETED";
+      if (isRecipientDeleted) {
+        void queryClient.invalidateQueries({ queryKey: queryKeys.conversation(conversationId) });
+      }
+      showToast({
+        type: "error",
+        message: t(isRecipientDeleted ? "chat.otherUserDeleted" : "chat.sendMessageFailed"),
+      });
       // Unlike the app, hand the message back to the composer rather than
       // losing it.
       setRestoreDraft(payload);
@@ -310,12 +322,12 @@ export function ChatView({ conversationId }: { conversationId: string }) {
           </span>
           {otherUser ? (
             <Link href={`/user/${otherUser.id}`} className="truncate text-base font-semibold text-text hover:underline">
-              {otherUser.username}
+              {isOtherUserDeleted ? t("profile.deletedUser") : otherUser.username}
             </Link>
           ) : null}
           {otherUser?.isAdmin ? <AdminBadge compact /> : null}
         </div>
-        {otherUser ? (
+        {otherUser && !isOtherUserDeleted ? (
           <button
             type="button"
             onClick={handleModerationMenu}
@@ -392,13 +404,19 @@ export function ChatView({ conversationId }: { conversationId: string }) {
         )}
       </div>
 
-      <ChatComposer
-        initialListing={initialListing}
-        isSending={!!pendingSend}
-        onSend={send}
-        restoreDraft={restoreDraft}
-        onDraftRestored={() => setRestoreDraft(null)}
-      />
+      {isOtherUserDeleted ? (
+        <p className="shrink-0 border-t border-divider bg-surface px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3.5 text-center text-sm text-text-muted">
+          {t("chat.otherUserDeleted")}
+        </p>
+      ) : (
+        <ChatComposer
+          initialListing={initialListing}
+          isSending={!!pendingSend}
+          onSend={send}
+          restoreDraft={restoreDraft}
+          onDraftRestored={() => setRestoreDraft(null)}
+        />
+      )}
 
       {lightboxIndex != null && lightboxIndex >= 0 ? (
         <ListingLightbox

@@ -37,6 +37,11 @@ export type Profile = {
   // against app writes. Admins send broadcast notifications, publish marketing
   // posts and can message anyone; the server checks the flag for all three.
   isAdmin?: boolean;
+  // The account was deleted. Its profile stays as an empty placeholder so the
+  // other person keeps their conversations with it
+  // (20261214_keep_conversations_on_account_delete.sql). Shown as "Obrisan
+  // korisnik"; nobody can message it, and its page says the user doesn't exist.
+  isDeleted?: boolean;
 };
 
 export type CurrentUser = SessionUser & Profile;

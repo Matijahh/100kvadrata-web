@@ -333,6 +333,10 @@ export const en = {
     userPreferencesTab: "What they're looking for",
     userProfileEmpty:
       "This user has no listings yet and hasn't said what they're looking for.",
+    // An account that was deleted, in place of its username.
+    deletedUser: "Deleted user",
+    userNotFoundTitle: "This user doesn't exist",
+    userNotFoundMessage: "The account was deleted, or the link is wrong.",
     savedListingsEmpty: "Saved listings will show up here.",
     savedListingsEmptyCta: "Browse listings",
     savedSearchesEmpty: "Saved searches will show up here.",
@@ -723,6 +727,8 @@ export const en = {
     send: "Send",
     viewListing: "View listing",
     emptyState: "No messages yet. Say hello!",
+    // Replaces the message box when the other account was deleted.
+    otherUserDeleted: "This account was deleted, so you can't reply here any more.",
     sending: "Sending…",
     notSent: "Not sent. Tap to try again.",
     notSentTitle: "Message not sent",

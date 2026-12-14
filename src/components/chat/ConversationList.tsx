@@ -76,7 +76,9 @@ export function ConversationList({ activeConversationId }: { activeConversationI
                   {/* The name and, for an admin, the badge right after it; the
                       time stays pinned to the right edge. */}
                   <span className="flex min-w-0 flex-1 items-center gap-1.5">
-                    <span className="truncate font-semibold text-text">{conversation.otherUser.username}</span>
+                    <span className="truncate font-semibold text-text">
+                      {conversation.otherUser.isDeleted ? t("profile.deletedUser") : conversation.otherUser.username}
+                    </span>
                     {conversation.otherUser.isAdmin ? <AdminBadge compact /> : null}
                   </span>
                   <span className="shrink-0 text-xs text-text-muted">

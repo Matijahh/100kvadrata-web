@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const profile = await getProfile(id);
   const t = getServerT(locale as AppLanguage);
 
-  if (!profile) {
-    return { title: t("web.listing.notFoundTitle"), robots: { index: false } };
+  if (!profile || profile.isDeleted) {
+    return { title: t("profile.userNotFoundTitle"), robots: { index: false } };
   }
 
   const name = profile.fullName?.trim() || profile.agencyName?.trim() || `@${profile.username}`;
@@ -64,7 +64,9 @@ export default async function UserProfilePage({ params, searchParams }: PageProp
   const { from } = await searchParams;
   const profile = await getProfile(id);
 
-  if (!profile) {
+  // A deleted account leaves an empty placeholder profile behind; both it and
+  // a profile that is gone altogether get this folder's not-found page.
+  if (!profile || profile.isDeleted) {
     notFound();
   }
 
