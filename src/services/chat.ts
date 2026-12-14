@@ -63,10 +63,89 @@ const mapMessageRow = (row: any): Message => ({
       id: a.id,
       messageId: a.message_id,
       url: a.url,
+      storagePath: a.storage_path ?? chatMediaPathFromUrl(a.url),
       mediaType: a.media_type,
     }),
   ),
 });
+
+// ─── Chat photos and videos ──────────────────────────────────────────────────
+// They live in the `chat-media` bucket at `{conversationId}/{file}`, and only
+// the conversation's two participants may read them (storage policy). Both apps
+// show them through signed URLs. Each path keeps its URL until it is close to
+// running out, so refetching or scrolling a chat renders the same URL again and
+// nothing is downloaded twice.
+const CHAT_MEDIA_BUCKET = "chat-media";
+const SIGNED_URL_TTL_SECONDS = 60 * 60;
+// Renew a URL when less than this is left, so one on screen never runs out.
+const SIGNED_URL_RENEW_BEFORE_MS = 25 * 60 * 1000;
+/**
+ * How often an open chat refetches its messages even when Realtime is live, so
+ * that the signed URLs in them are renewed before they expire.
+ */
+export const CHAT_MEDIA_URL_REFRESH_MS = 20 * 60 * 1000;
+
+const signedUrlCache = new Map<string, { url: string; expiresAt: number }>();
+
+const CHAT_MEDIA_URL_PATTERN =
+  /\/storage\/v1\/object\/(?:public|sign|authenticated)\/chat-media\/([^?#]+)/;
+
+/** The file's path in the bucket, read from the URL stored with the attachment. */
+const chatMediaPathFromUrl = (url: string | null | undefined): string | null => {
+  const match = url?.match(CHAT_MEDIA_URL_PATTERN);
+  return match ? decodeURIComponent(match[1]) : null;
+};
+
+/**
+ * Swaps each attachment's stored URL for a signed one. The stored URL is never
+ * loaded itself: a file that cannot be signed (it is gone) is left out. If
+ * signing fails altogether the fetch fails, and React Query keeps showing the
+ * messages it already has while it retries.
+ */
+const withSignedMediaUrls = async (messages: Message[]): Promise<Message[]> => {
+  const now = Date.now();
+  const paths = new Set<string>();
+  for (const message of messages) {
+    for (const attachment of message.attachments ?? []) {
+      if (attachment.storagePath) paths.add(attachment.storagePath);
+    }
+  }
+
+  const toSign = [...paths].filter((path) => {
+    const cached = signedUrlCache.get(path);
+    return !cached || cached.expiresAt - now < SIGNED_URL_RENEW_BEFORE_MS;
+  });
+  if (toSign.length > 0) {
+    const { data, error } = await supabase.storage
+      .from(CHAT_MEDIA_BUCKET)
+      .createSignedUrls(toSign, SIGNED_URL_TTL_SECONDS);
+    if (error) throw error;
+    // A file that no longer signs must not keep an old URL from the cache.
+    for (const path of toSign) signedUrlCache.delete(path);
+    for (const item of data) {
+      if (item.path && item.signedUrl && !item.error) {
+        signedUrlCache.set(item.path, {
+          url: item.signedUrl,
+          expiresAt: now + SIGNED_URL_TTL_SECONDS * 1000,
+        });
+      }
+    }
+  }
+
+  return messages.map((message) =>
+    message.attachments?.length
+      ? {
+          ...message,
+          attachments: message.attachments.flatMap((attachment) => {
+            const signed = attachment.storagePath
+              ? signedUrlCache.get(attachment.storagePath)
+              : undefined;
+            return signed ? [{ ...attachment, url: signed.url }] : [];
+          }),
+        }
+      : message,
+  );
+};
 
 const CONVERSATION_SELECT =
   "*, user1:profiles!user1_id(*), user2:profiles!user2_id(*)";
@@ -198,7 +277,7 @@ export const fetchMessages = async (
     .order("created_at", { ascending: true })
     .throwOnError();
 
-  return (data ?? []).map(mapMessageRow);
+  return withSignedMediaUrls((data ?? []).map(mapMessageRow));
 };
 
 export const fetchMessageById = async (messageId: string): Promise<Message> => {
@@ -209,7 +288,8 @@ export const fetchMessageById = async (messageId: string): Promise<Message> => {
     .single()
     .throwOnError();
 
-  return mapMessageRow(data!);
+  const [message] = await withSignedMediaUrls([mapMessageRow(data!)]);
+  return message;
 };
 
 export type SendMessagePayload = {
@@ -233,13 +313,15 @@ const uploadChatMedia = async (
   const path = `${conversationId}/${filename}`;
 
   await uploadLocalFile({
-    bucket: "chat-media",
+    bucket: CHAT_MEDIA_BUCKET,
     path,
     uri: optimized.uri,
     contentType: optimized.mimeType,
   });
 
-  const { data: { publicUrl } } = supabase.storage.from("chat-media").getPublicUrl(path);
+  // The row keeps the public form of the URL: app builds before 1.1.8 load it
+  // as it is, and the database reads the file's path (`storage_path`) out of it.
+  const { data: { publicUrl } } = supabase.storage.from(CHAT_MEDIA_BUCKET).getPublicUrl(path);
   return { url: publicUrl, media_type: att.mediaType };
 };
 

@@ -14,7 +14,13 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { queryKeys } from "@/lib/queryKeys";
 import { supabase } from "@/lib/supabase";
-import { fetchConversationById, fetchMessages, markMessagesAsRead, sendMessage } from "@/services/chat";
+import {
+  CHAT_MEDIA_URL_REFRESH_MS,
+  fetchConversationById,
+  fetchMessages,
+  markMessagesAsRead,
+  sendMessage,
+} from "@/services/chat";
 import { fetchListingById } from "@/services/listings";
 import { blockUser, type ReportReason, reportUser } from "@/services/reports";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -124,7 +130,9 @@ export function ChatView({ conversationId }: { conversationId: string }) {
     queryKey: queryKeys.messages(conversationId),
     queryFn: () => fetchMessages(conversationId),
     enabled: !!myId && !conversationQuery.isError,
-    refetchInterval: isRealtimeLive ? false : MESSAGES_REFRESH_MS,
+    // Live: new messages arrive through Realtime, and the occasional refetch
+    // only renews the signed URLs of the photos and videos before they expire.
+    refetchInterval: isRealtimeLive ? CHAT_MEDIA_URL_REFRESH_MS : MESSAGES_REFRESH_MS,
   });
   const messages = useMemo(() => messagesQuery.data ?? [], [messagesQuery.data]);
 
@@ -497,7 +505,17 @@ function MessageBubble({
               onClick={() => onOpenImage(attachment.url)}
               className="relative block h-[140px] w-[200px] max-w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-media-placeholder"
             >
-              <Image src={attachment.url} alt="" fill sizes="200px" className="object-cover" onLoad={onImageLoad} />
+              {/* Signed URL of a private file: loaded as it is, not through the
+                  optimizer, which caches by URL and would keep a copy of each one. */}
+              <Image
+                src={attachment.url}
+                alt=""
+                fill
+                sizes="200px"
+                unoptimized
+                className="object-cover"
+                onLoad={onImageLoad}
+              />
             </button>
           ) : (
             <button

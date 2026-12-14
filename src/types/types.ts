@@ -596,7 +596,13 @@ export type MessageListing = {
 export type MessageAttachment = {
   id: string;
   messageId: string;
+  /** Where to load the file from: a signed URL for a sent file, a local URI while sending. */
   url: string;
+  /**
+   * The file's path in the private `chat-media` bucket. The signed URL changes
+   * every time it is renewed, so this is the stable key to cache the image by.
+   */
+  storagePath?: string | null;
   mediaType: "image" | "video";
 };
 
