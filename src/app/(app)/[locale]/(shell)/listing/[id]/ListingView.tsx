@@ -8,12 +8,18 @@ import { ListingMedia } from "@/components/listing/ListingMedia";
 import { ListingSpecs } from "@/components/listing/ListingSpecs";
 import { ListingActions, ListingHeadline } from "@/components/listing/ListingSummary";
 import { useToast } from "@/components/providers/ToastProvider";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useIsStuck } from "@/hooks/useIsStuck";
 import { useListingViewTracker } from "@/hooks/useListingViewTracker";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { queryKeys } from "@/lib/queryKeys";
-import { deleteListing, fetchListingById, fetchOwnListingViewCounts } from "@/services/listings";
+import {
+  deleteListing,
+  fetchAdminListingViewCounts,
+  fetchListingById,
+  fetchOwnListingViewCounts,
+} from "@/services/listings";
 import { useAuthStore } from "@/stores/useAuthStore";
 import type { Listing } from "@/types/types";
 import { confirmDestructiveAction } from "@/utils/confirmAction";
@@ -58,6 +64,8 @@ export function ListingView({ initialListing }: { initialListing: Listing }) {
   useListingViewTracker(listing, true);
 
   const isOwnListing = !!sessionUser && sessionUser.id === listing.user_id;
+  const { currentUser } = useCurrentUser();
+  const isAdminViewer = currentUser?.isAdmin === true && !isOwnListing;
 
   // The headline pins 8px above the top edge (-top-2), hiding some of its top
   // padding so it sits closer to the edge once stuck.
@@ -108,12 +116,36 @@ export function ListingView({ initialListing }: { initialListing: Listing }) {
 
         <div className="mt-7 flex flex-col gap-7">
           {isOwnListing ? <OwnerTools listing={listing} /> : null}
+          {isAdminViewer ? <AdminViewCount listingId={listing.id} /> : null}
 
           <OpenInAppButton listingId={listing.id} />
 
           <ListingSpecs listing={listing} />
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Admins see how many times anyone's listing was viewed (FEAT-47): the total, never who. */
+function AdminViewCount({ listingId }: { listingId: number }) {
+  const { t } = useTranslation();
+  const viewCountsQuery = useQuery({
+    queryKey: queryKeys.adminListingViewCounts([listingId]),
+    queryFn: () => fetchAdminListingViewCounts([listingId]),
+  });
+  const views = viewCountsQuery.data?.[listingId] ?? null;
+  if (views == null) return null;
+
+  return (
+    <div className="flex">
+      <span
+        className="inline-flex items-center gap-1 rounded-full bg-surface-muted px-2.5 py-1 text-xs font-semibold text-text-muted"
+        aria-label={t("listing.viewsCount", { count: views })}
+      >
+        <EyeIcon width={12} height={12} aria-hidden />
+        {views}
+      </span>
     </div>
   );
 }

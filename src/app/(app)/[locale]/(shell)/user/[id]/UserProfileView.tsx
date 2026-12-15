@@ -15,7 +15,7 @@ import { ReportedUserReview } from "@/components/profile/ReportedUserReview";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { queryKeys } from "@/lib/queryKeys";
-import { fetchUserListings } from "@/services/listings";
+import { fetchAdminListingViewCounts, fetchUserListings } from "@/services/listings";
 import { fetchPreferenceSets } from "@/services/preferences";
 import { fetchProfile } from "@/services/profile";
 import { fetchReportedUsers } from "@/services/reports";
@@ -83,6 +83,15 @@ export function UserProfileView({
   });
 
   const listings = useMemo(() => listingsQuery.data ?? [], [listingsQuery.data]);
+  // Admins see how many views each of this person's listings has (FEAT-47):
+  // only the listings shown here, and only the totals.
+  const isAdminViewer = currentUser?.isAdmin === true && !!sessionUser && sessionUser.id !== id;
+  const listingIds = useMemo(() => listings.map((listing) => listing.id), [listings]);
+  const adminViewCountsQuery = useQuery({
+    queryKey: queryKeys.adminListingViewCounts(listingIds),
+    queryFn: () => fetchAdminListingViewCounts(listingIds),
+    enabled: isAdminViewer && listingIds.length > 0,
+  });
   const preferenceSets = useMemo(
     () => (preferencesQuery.data ?? []).filter(hasStatedCriteria),
     [preferencesQuery.data],
@@ -226,7 +235,11 @@ export function UserProfileView({
             ) : (
               <ListingGrid>
                 {listings.map((listing) => (
-                  <ListingCard key={listing.id} listing={listing} />
+                  <ListingCard
+                    key={listing.id}
+                    listing={listing}
+                    viewCount={isAdminViewer ? (adminViewCountsQuery.data?.[listing.id] ?? null) : null}
+                  />
                 ))}
               </ListingGrid>
             )}

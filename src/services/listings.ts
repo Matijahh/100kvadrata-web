@@ -385,6 +385,25 @@ export const fetchOwnListingViewCounts = async () => {
   }, {});
 };
 
+// Admins only (FEAT-47): total views of the given listings, whoever owns them,
+// keyed by listing id. Pass only the listings on screen. Anyone else gets the
+// database error NOT_ADMIN.
+export const fetchAdminListingViewCounts = async (listingIds: number[]) => {
+  if (listingIds.length === 0) return {};
+
+  const { data } = await supabase
+    .rpc("admin_listing_view_counts", { p_listing_ids: listingIds })
+    .throwOnError();
+
+  return ((data ?? []) as { listing_id: number; views: number }[]).reduce<Record<number, number>>(
+    (accumulator, row) => {
+      accumulator[row.listing_id] = row.views ?? 0;
+      return accumulator;
+    },
+    {},
+  );
+};
+
 export const fetchListingById = async (listingId: string | number) => {
   const { data } = await supabase
     .from("listings")
