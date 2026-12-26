@@ -17,6 +17,7 @@ test.describe("site endpoints", () => {
     expect(response.headers()["content-type"]).toContain("xml");
     const body = await response.text();
     expect(body).toContain("<loc>https://100-kvadrata.rs/delete-account</loc>");
+    expect(body).toContain("<loc>https://100-kvadrata.rs/demo</loc>");
     expect(body).not.toMatch(/\/(feed|listing|user)\b/);
   });
 
@@ -30,6 +31,16 @@ test.describe("site endpoints", () => {
   test("the store-linked legal pages resolve", async ({ request }) => {
     for (const path of ["/privacy-policy", "/terms-of-service", "/delete-account", "/en/delete-account"]) {
       expect((await request.get(path)).status(), path).toBe(200);
+    }
+  });
+
+  test("the demo page is public, Serbian only, and its reels are served", async ({ request }) => {
+    expect((await request.get("/demo")).status()).toBe(200);
+    expect(new URL((await request.get("/en/demo")).url()).pathname).toBe("/en");
+    for (const reel of ["oglasi", "poruke", "kupci", "novi-oglas", "ponuda"]) {
+      const video = await request.get(`/demo/${reel}.mp4`, { headers: { Range: "bytes=0-99" } });
+      expect(video.status(), reel).toBe(206);
+      expect(video.headers()["content-type"], reel).toContain("video/mp4");
     }
   });
 

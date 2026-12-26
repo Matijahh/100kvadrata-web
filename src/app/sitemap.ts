@@ -24,6 +24,8 @@ const localized = (
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...localized("/", { changeFrequency: "weekly", priority: 1 }),
+    // Serbian only, so no language alternates.
+    { url: url("/demo"), changeFrequency: "monthly", priority: 0.7 },
     ...localized("/privacy-policy", { changeFrequency: "monthly", priority: 0.3 }),
     ...localized("/terms-of-service", { changeFrequency: "monthly", priority: 0.3 }),
     ...localized("/delete-account", { changeFrequency: "yearly", priority: 0.2 }),

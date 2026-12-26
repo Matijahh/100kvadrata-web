@@ -5,7 +5,7 @@
 // Paths are without the locale prefix ("/en/login" → "/login").
 
 /** The marketing site: its pages are public by definition. */
-const WEBSITE_PATHS = ["/", "/privacy-policy", "/terms-of-service", "/delete-account"];
+const WEBSITE_PATHS = ["/", "/demo", "/privacy-policy", "/terms-of-service", "/delete-account"];
 
 /** What it takes to get an account or into one. */
 const AUTH_PATHS = [

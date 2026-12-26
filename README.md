@@ -92,6 +92,7 @@ them is a full page load):
 | Group | URL | Page |
 |---|---|---|
 | `(marketing)` | `/`, `/en` | Landing — the domain home. Header: Log in / Sign up, or the signed-in user's name → `/feed` (the app links back via "Website") |
+| `(marketing)` | `/demo` | Five app reels in two paths (looking / listing), Serbian only: `/en/demo` redirects to `/en`. Copy in `src/content/demo.ts`, files in `public/demo` (720p copies of the marketing exports plus a cover each) |
 | `(marketing)` | `/privacy-policy`, `/terms-of-service`, `/delete-account` | Legal (`/delete-account` is the Play Store data-deletion URL) |
 | — | `/sitemap.xml`, `/robots.txt` | Generated (`src/app/sitemap.ts`, `robots.ts`): the website only; robots keeps crawlers out of the app |
 | `(app)` | `/listing/:id` | Listing page, server-rendered with OG image + JSON-LD (phones with the app open it there via app links) |

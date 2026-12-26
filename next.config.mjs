@@ -92,6 +92,12 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // The demo reels and covers: coming back within a day does not download
+      // them again. A replaced file can take that long to show up.
+      {
+        source: "/demo/:file(.+\\.(?:mp4|webp))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
       // The two app-link files under /.well-known have no extension, so their
       // content type has to be set explicitly or iOS/Android reject them.
       {

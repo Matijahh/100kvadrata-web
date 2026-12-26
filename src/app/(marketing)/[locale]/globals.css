@@ -1366,6 +1366,274 @@ p {
   letter-spacing: 0.04em;
 }
 
+/* The way from the gallery to /demo. */
+.demo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  min-height: 48px;
+  margin: 2.25rem auto 0;
+  padding: 0.7rem 1.6rem 0.7rem 1.25rem;
+  border-radius: 999px;
+  background: var(--vermilion);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
+}
+
+.demo-link:hover {
+  background: color-mix(in srgb, var(--vermilion) 85%, #fff);
+}
+
+.demo-link:focus-visible {
+  outline-color: var(--rose);
+  border-radius: 999px;
+}
+
+/* ----------------------------------------------------------- demo page --- */
+
+.demo-top {
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 6rem);
+}
+
+.demo-top h1 {
+  margin-bottom: 1.25rem;
+}
+
+/* The fork: two ways into the page, each showing the reels behind it. */
+.demo-choices {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.demo-choice {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 9.5rem;
+  padding: 1.25rem 0 0 1.25rem;
+  overflow: hidden;
+  background: var(--ink-raised);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease);
+}
+
+.demo-choice:hover {
+  border-color: var(--vermilion);
+}
+
+.demo-choice:focus-visible {
+  border-radius: 20px;
+}
+
+.demo-choice__text b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 6em;
+}
+
+.demo-choice__text > span {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.demo-choice__covers {
+  display: flex;
+  flex-shrink: 0;
+  padding-right: 1rem;
+}
+
+.demo-choice__covers img {
+  width: 5.25rem;
+  height: auto;
+  align-self: flex-start;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 10px 24px rgb(0 0 0 / 0.35);
+  transition: transform 0.35s var(--ease);
+}
+
+.demo-choice__covers img + img {
+  margin-left: -2.75rem;
+  margin-top: 0.9rem;
+}
+
+.demo-choice__covers img + img + img {
+  margin-top: 1.8rem;
+}
+
+.demo-choice:hover .demo-choice__covers img {
+  transform: translateY(-6px);
+}
+
+@media (min-width: 48rem) {
+  .demo-choices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 62rem) {
+  .demo-choices {
+    gap: 1.5rem;
+  }
+
+  .demo-choice {
+    height: 15rem;
+    padding: 1.75rem 0 0 1.75rem;
+  }
+
+  .demo-choice__covers {
+    padding-right: 1.5rem;
+  }
+
+  .demo-choice__covers img {
+    width: 8rem;
+  }
+
+  .demo-choice__covers img + img {
+    margin-left: -4.25rem;
+  }
+}
+
+.demo-path {
+  scroll-margin-top: 3rem;
+}
+
+.demo-path h2 {
+  margin-bottom: 1.25rem;
+}
+
+.demo-reels {
+  list-style: none;
+  --gap: clamp(1.25rem, 3.5vw, 3rem);
+  margin: clamp(2.25rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3.5rem var(--gap);
+}
+
+/* As wide as the column allows, but never taller than the screen under the
+   sticky header, so a whole reel is always visible at once. */
+.demo-reel {
+  --reel-w: min((100% - 2 * var(--gap)) / 3, 20rem, (100svh - 7rem) * 9 / 16);
+  flex: 0 0 var(--reel-w);
+}
+
+@media (min-width: 62rem) {
+  .demo-path__beside {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: clamp(1.25rem, 3.5vw, 3rem);
+  }
+
+  .demo-path__beside .demo-reels {
+    margin-top: 0;
+    justify-content: flex-end;
+  }
+
+  .demo-path__beside .demo-reel {
+    --reel-w: min((100% - var(--gap)) / 2, 20rem, (100svh - 7rem) * 9 / 16);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .demo-reel {
+    --reel-w: min(100%, 23rem, (100svh - 7rem) * 9 / 16);
+    margin-inline: auto;
+  }
+}
+
+.demo-reel h3 {
+  margin: 1.35rem 0 0.4rem;
+}
+
+.demo-reel > p {
+  color: var(--muted);
+}
+
+.demo-reel__frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #3a0a0e;
+}
+
+.demo-reel__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: filter 0.4s var(--ease);
+}
+
+/* While one reel of a path plays, the others step back. */
+.demo-path[data-playing] .demo-reel__frame:not([data-active]) video {
+  filter: brightness(0.55);
+}
+
+.demo-reel__controls {
+  position: absolute;
+  inset: auto 0.75rem 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.demo-reel__controls button {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(16 18 23 / 0.72);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+
+.demo-reel__controls button:hover {
+  background: var(--ink-deep);
+}
+
+.demo-reel__controls button:focus-visible {
+  outline-color: #fff;
+  border-radius: 50%;
+}
+
+.demo-reel__bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: rgb(16 18 23 / 0.35);
+}
+
+.demo-reel__bar i {
+  display: block;
+  height: 100%;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
 /* ----------------------------------------------------------------- last -- */
 
 .last {

@@ -37,6 +37,8 @@ export type LandingContent = {
     chatBubbles: ChatBubble[];
     chatField: string;
     note: string;
+    /** Button to /demo; only where the demo page exists (Serbian). */
+    demoLabel?: string;
   };
   last: { eyebrow: string; h2: string; lede: string };
 };
@@ -163,6 +165,7 @@ const sr: LandingContent = {
     ],
     chatField: "Napiši poruku...",
     note: "Prikaz izgleda aplikacije.",
+    demoLabel: "Pogledaj kako radi",
   },
   last: {
     eyebrow: "Preuzmi aplikaciju",

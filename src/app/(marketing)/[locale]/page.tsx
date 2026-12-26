@@ -4,6 +4,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { CONTACT_EMAIL, chrome, withLocale } from "@/content/common";
 import { BUYER_ARC, OWNER_ARC, landing } from "@/content/landing";
 import { Footer, type FooterLink } from "@/components/marketing/Footer";
+import { IconPlay } from "@/components/marketing/icons";
 import { Intro } from "@/components/marketing/Intro";
 import { Masthead } from "@/components/marketing/Masthead";
 import { PhoneChat } from "@/components/marketing/PhoneChat";
@@ -155,6 +156,12 @@ export default async function LandingPage({
               />
             </div>
             <p className="screen-note">{t.gallery.note}</p>
+            {t.gallery.demoLabel ? (
+              <a className="demo-link" href={withLocale(locale, "/demo")}>
+                <IconPlay />
+                {t.gallery.demoLabel}
+              </a>
+            ) : null}
           </div>
         </section>
 

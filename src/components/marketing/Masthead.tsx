@@ -8,15 +8,17 @@ type Props = {
   /** Root-relative path of the current page ("/" for home), used to build the
       SR/EN switch targets. */
   path: string;
+  /** Where EN leads when the page has no English version (default: `path`). */
+  enPath?: string;
   /** Show the reading-progress hairline (landing page only). */
   progress?: boolean;
 };
 
-export function Masthead({ locale, path, progress = false }: Props) {
+export function Masthead({ locale, path, enPath = path, progress = false }: Props) {
   const c = chrome[locale];
   const homeHref = withLocale(locale, "/");
   const srHref = withLocale("sr", path);
-  const enHref = withLocale("en", path);
+  const enHref = withLocale("en", enPath);
 
   return (
     <header className="masthead">

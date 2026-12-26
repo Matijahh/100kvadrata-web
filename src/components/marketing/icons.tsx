@@ -367,3 +367,40 @@ export function ArrowDart({ className }: IconProps) {
     </svg>
   );
 }
+
+export function IconPlay({ className, width = "1.25em", height = "1.25em" }: IconProps) {
+  return (
+    <svg className={className} width={width} height={height} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.6c0-1.2 1.3-1.9 2.3-1.3l9.3 6.4c.9.6.9 2 0 2.6l-9.3 6.4c-1 .6-2.3-.1-2.3-1.3V5.6Z" />
+    </svg>
+  );
+}
+
+export function IconPause({ className, width = "1.25em", height = "1.25em" }: IconProps) {
+  return (
+    <svg className={className} width={width} height={height} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="4.5" width="4.2" height="15" rx="1.4" />
+      <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" />
+    </svg>
+  );
+}
+
+const SPEAKER = "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z";
+
+export function IconSoundOn({ className, width = "1.25em", height = "1.25em" }: IconProps) {
+  return (
+    <svg className={className} width={width} height={height} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={SPEAKER} fill="currentColor" />
+      <path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.5a7.8 7.8 0 0 1 0 11" />
+    </svg>
+  );
+}
+
+export function IconSoundOff({ className, width = "1.25em", height = "1.25em" }: IconProps) {
+  return (
+    <svg className={className} width={width} height={height} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={SPEAKER} fill="currentColor" />
+      <path d="m16 9.5 5 5m0-5-5 5" />
+    </svg>
+  );
+}
